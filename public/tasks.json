@@ -1,0 +1,11 @@
+{
+  "columns": [
+    { "id": "todo", "title": "To Do", "tasks": [
+      { "id": "1", "title": "Sign in flow", "description": "Show email, password, recovery", "tags": ["UI"], "dueDate": "2025-08-22" }
+    ]},
+    { "id": "inprogress", "title": "In progress", "tasks": [
+      { "id": "2", "title": "Home page", "description": "Hero + sections", "tags": ["Frontend"], "dueDate": "2025-08-23" }
+    ]},
+    { "id": "done", "title": "Done", "tasks": [] }
+  ]
+}
