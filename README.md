@@ -69,25 +69,6 @@ module.exports = {
 @tailwind utilities;
 ```
 
-## 📦 Project Structure
-
-```
-src/
-  components/
-    Board.jsx
-    Column.jsx
-    TaskCard.jsx
-    TaskModal.jsx
-    Navbar.jsx
-    Sidebar.jsx
-    CalendarSidebar.jsx
-    Footer.jsx
-  App.jsx
-  index.js
-public/
-  tasks.json
-```
-
 ## 🗂 Data Model (stored in localStorage)
 
 ```json
@@ -168,4 +149,4 @@ MIT — use freely in your projects.
 ---
 
 ### Credits
-Design reference provided by the user (screenshot). Built collaboratively.
+Made By Atharva.
