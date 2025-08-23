@@ -25,11 +25,11 @@ export default function Navbar({ onAddTask }) {
         >
           + New To-Do
         </button>
-        <img
+        {/* <img
           src="https://i.pravatar.cc/40?img=12"
           alt="user"
           className="w-10 h-10 rounded-full border-2 border-pink-400"
-        />
+        /> */}
       </div>
     </div>
   );
