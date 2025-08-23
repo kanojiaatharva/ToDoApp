@@ -39,14 +39,24 @@ export default function App() {
   // one source of truth for filtering
   const filterTask = useCallback(
     (t) => {
+      if (!t) return false;
+      const q = filters.q.toLowerCase().trim();
+
+      // 🔍 Match search across title, description, tags
       const byQ =
-        !filters.q ||
-        t.title.toLowerCase().includes(filters.q.toLowerCase()) ||
-        (t.description || "").toLowerCase().includes(filters.q.toLowerCase());
+        !q ||
+        t.title.toLowerCase().includes(q) ||
+        (t.description || "").toLowerCase().includes(q) ||
+        (t.tags || []).some((tag) => tag.toLowerCase().includes(q));
+
+      // 🎯 Match tags exactly
       const byTag =
         filters.tag === "All" ||
-        (t.tags || []).map((x) => x.toLowerCase()).includes(filters.tag.toLowerCase());
-      const byDay = !filters.day || (t.dueDate && t.dueDate.slice(0, 10) === filters.day);
+        (t.tags || []).some((tag) => tag.toLowerCase() === filters.tag.toLowerCase());
+
+      // 📅 Match due date (string equality only, no Date objects!)
+      const byDay = !filters.day || t.dueDate === filters.day;
+
       return byQ && byTag && byDay;
     },
     [filters]
@@ -73,6 +83,7 @@ export default function App() {
     );
   };
 
+  
   const deleteTask = (taskId) => {
     setColumns((prev) =>
       prev.map((c) => ({ ...c, tasks: c.tasks.filter((t) => t.id !== taskId) }))

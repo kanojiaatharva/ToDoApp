@@ -2,7 +2,9 @@ import React from "react";
 import TaskCard from "./TaskCard";
 import { Draggable } from "@hello-pangea/dnd";
 
-export default function Column({ title, tasks, onEditTask }) {
+export default function Column({ title, tasks, onEditTask, filterTask }) {
+  const visibleTasks = tasks.filter(filterTask); // 👈 apply filters here
+
   return (
     <div className="min-h-[380px]">
       <div className="flex items-center justify-between mb-4">
@@ -11,7 +13,7 @@ export default function Column({ title, tasks, onEditTask }) {
 
       {/* Use flex + gap (not space-y) to avoid layout jump */}
       <div className="flex flex-col gap-3">
-        {tasks.map((task, index) => (
+        {visibleTasks.map((task, index) => (
           <Draggable key={task.id} draggableId={task.id} index={index}>
             {(provided, snapshot) => (
               <div
@@ -20,8 +22,9 @@ export default function Column({ title, tasks, onEditTask }) {
                 {...provided.draggableProps}
                 style={{
                   ...provided.draggableProps.style,
-                  // make the dragging card float smoothly
-                  boxShadow: snapshot.isDragging ? "0 10px 18px rgba(0,0,0,.35)" : "none",
+                  boxShadow: snapshot.isDragging
+                    ? "0 10px 18px rgba(0,0,0,.35)"
+                    : "none",
                 }}
               >
                 <TaskCard task={task} onEdit={() => onEditTask(task)} />
