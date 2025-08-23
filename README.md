@@ -1,70 +1,171 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Todoser — Todo App (React + Tailwind)
 
-## Available Scripts
+A modern Kanban-style Todo board inspired by the provided design. Built with **React (JSX)**, **Tailwind v3**, and **@hello-pangea/dnd** for drag & drop. Data persists to **localStorage** (no database).
 
-In the project directory, you can run:
+![Board Preview](./preview.png)
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Kanban board with columns: **To Do**, **In Progress**, **Done** (Client Review removed)
+- **Drag & Drop** between / within columns
+- **Add / Edit / Delete** tasks via modal (title, description, tags, due date, column)
+- **Navbar** with routing (`/board`, `/map`, `/timeline`, `/panel`) and an **Add To‑Do** button
+- **Quick Filters** (search by text, filter by tag)
+- **Calendar Sidebar** (next 7 days, click a day to filter board)
+- **LocalStorage** persistence (no backend)
+- **Footer** and responsive UI (Tailwind gradient theme)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🧰 Tech Stack
 
-### `npm test`
+- React 18/19 (JSX, Create React App)
+- Tailwind CSS **v3**
+- `@hello-pangea/dnd` (React‑19 friendly fork of `react-beautiful-dnd`)
+- `react-router-dom` for routing
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Getting Started
 
-### `npm run build`
+```bash
+# 1) Create app (skip if you already have it)
+npx create-react-app todo-app
+cd todo-app
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# 2) Tailwind v3 (works best with CRA)
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# 3) Drag & Drop + Router
+npm install @hello-pangea/dnd react-router-dom
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 4) Start
+npm start
+```
 
-### `npm run eject`
+### Tailwind config (v3)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**tailwind.config.js**
+```js
+module.exports = {
+  content: ["./src/**/*.{js,jsx}"],
+  theme: { extend: {} },
+  plugins: [],
+};
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**postcss.config.js**
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**src/index.css**
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📦 Project Structure
 
-## Learn More
+```
+src/
+  components/
+    Board.jsx
+    Column.jsx
+    TaskCard.jsx
+    TaskModal.jsx
+    Navbar.jsx
+    Sidebar.jsx
+    CalendarSidebar.jsx
+    Footer.jsx
+  App.jsx
+  index.js
+public/
+  tasks.json
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🗂 Data Model (stored in localStorage)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```json
+[
+  {
+    "id": "todo",
+    "title": "To Do",
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Sign in flow",
+        "description": "Show email, password, recovery",
+        "tags": ["UI"],
+        "dueDate": "2025-08-22"  // always YYYY-MM-DD
+      }
+    ]
+  },
+  { "id": "inprogress", "title": "In Progress", "tasks": [] },
+  { "id": "done", "title": "Done", "tasks": [] }
+]
+```
 
-### Code Splitting
+> On first load, the app reads `public/tasks.json`, removes **Client Review**, and saves the remainder into `localStorage`. Afterwards, the app only uses `localStorage`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🧭 Routes
 
-### Analyzing the Bundle Size
+- `/board` – Kanban board + calendar
+- `/map`, `/timeline`, `/panel` – placeholder pages (can be extended)
+- `/` redirects to `/board`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🔎 Filters & Calendar
 
-### Making a Progressive Web App
+- **Search**: matches task `title` and `description`
+- **Tag**: dropdown of all tags (case-insensitive)
+- **Calendar**: shows next 7 days. Clicking a day filters tasks by `dueDate`.
+- We compare **date-only strings (`YYYY-MM-DD`)** to avoid timezone bugs.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🧲 Drag & Drop
 
-### Advanced Configuration
+- Implemented with **@hello-pangea/dnd**
+- Smooth movement: droppable containers use `flex flex-col gap-3` + `min-height`
+- The board updates **immutably** and then persists to `localStorage`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📝 Editing Tasks
 
-### Deployment
+- Click a card to open the **Task Modal**
+- Edit title, description, tags (comma-separated), due date, and destination column
+- Delete is available when editing an existing task
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 💾 Persistence
 
-### `npm run build` fails to minify
+- All changes are stored in `localStorage` under the key `kanbanData`
+- To reset: open DevTools → Application → Local Storage → clear key `kanbanData`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🐛 Troubleshooting
+
+**1) Tailwind error: “You’re trying to use tailwindcss as a PostCSS plugin”**  
+Use **Tailwind v3** with CRA and set `postcss.config.js` to use `tailwindcss` plugin directly.
+
+**2) DnD peer dependency error on React 19**  
+Use `@hello-pangea/dnd` instead of `react-beautiful-dnd`.
+
+**3) Calendar day doesn’t show new task with the same date**  
+Store `dueDate` as **`YYYY-MM-DD`** strings and compare date-only keys. If you previously saved ISO strings, clear `localStorage` to migrate.
+
+## 🧪 Scripts
+
+```bash
+npm start      # dev server
+npm run build  # production build
+npm test       # CRA tests
+```
+
+## 📄 License
+
+MIT — use freely in your projects.
+
+---
+
+### Credits
+Design reference provided by the user (screenshot). Built collaboratively.
